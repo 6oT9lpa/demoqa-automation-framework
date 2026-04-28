@@ -6,5 +6,9 @@
     "confirm_result_text": "You selected Ok",
     "prompt_alert_text": "Please enter your name",
     "prompt_result_template": "You entered {name}"
+  },
+  "iframes": {
+    "parent_frame_text": "Parent frame",
+    "child_frame_text": "Child Iframe"
   }
 }
