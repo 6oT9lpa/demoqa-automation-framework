@@ -1,1 +1,10 @@
-{}
+{
+  "alerts": {
+    "simple_alert_text": "You clicked a button",
+    "timer_alert_text": "This alert appeared after 5 seconds",
+    "confirm_alert_text": "Do you confirm action?",
+    "confirm_result_text": "You selected Ok",
+    "prompt_alert_text": "Please enter your name",
+    "prompt_result_template": "You entered {name}"
+  }
+}
