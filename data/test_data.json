@@ -10,5 +10,9 @@
   "iframes": {
     "parent_frame_text": "Parent frame",
     "child_frame_text": "Child Iframe"
+  },
+  "handles": {
+    "sample_url_path": "/sample",
+    "sample_page_text": "This is a sample page"
   }
 }
