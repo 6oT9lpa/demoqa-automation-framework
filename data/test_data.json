@@ -34,5 +34,9 @@
         "department": "Automation"
       }
     ]
+  },
+  "widgets": {
+    "progress_bar_value": 19,
+    "progress_bar_tolerance": 2
   }
 }
