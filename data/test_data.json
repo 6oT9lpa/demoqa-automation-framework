@@ -14,5 +14,25 @@
   "handles": {
     "sample_url_path": "/sample",
     "sample_page_text": "This is a sample page"
+  },
+  "tables": {
+    "users": [
+      {
+        "first_name": "Alex",
+        "last_name": "Tester",
+        "email": "alex.tester@example.com",
+        "age": "30",
+        "salary": "5000",
+        "department": "Quality Assurance"
+      },
+      {
+        "first_name": "Maria",
+        "last_name": "Tester",
+        "email": "maria.tester@example.com",
+        "age": "28",
+        "salary": "6500",
+        "department": "Automation"
+      }
+    ]
   }
 }
