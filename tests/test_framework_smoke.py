@@ -1,5 +1,5 @@
 from framework.core.settings import ConfigManager, TestDataManager as TestData
-from framework.elements import Button, ElementFactory, Input, TextElement
+from framework.elements import Button, ElementFactory, Image, Input, TextElement
 from framework.models.config import LoggingConfig
 
 
@@ -12,5 +12,6 @@ def test_framework_smoke_imports_and_config() -> None:
     assert LoggingConfig.from_dict({"console_enabled": False}).console_enabled is False
     assert Button.__name__ == "Button"
     assert ElementFactory.__name__ == "ElementFactory"
+    assert Image.__name__ == "Image"
     assert Input.__name__ == "Input"
     assert TextElement.__name__ == "TextElement"
