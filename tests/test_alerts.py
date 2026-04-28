@@ -1,8 +1,8 @@
 from uuid import uuid4
 
 from framework.core import Browser, ConfigManager, TestDataManager as TestData
-from framework.pages.alerts_frame_windows_page import AlertsFrameWindowsPage
 from framework.pages.alerts_page import AlertsPage
+from framework.pages.left_menu_page import LeftMenuPage
 from framework.pages.main_page import MainPage
 from tests.utils import LogClass, log
 
@@ -21,12 +21,12 @@ def test_alerts(browser) -> None:
 
     log(LogClass.INFO, "Opening Alerts, Frame & Windows section")
     main_page.open_alerts_frame_windows()
-    alerts_frame_windows_page = AlertsFrameWindowsPage()
-    assert alerts_frame_windows_page.is_opened(), "Alerts, Frame & Windows page is not opened"
+    left_menu_page = LeftMenuPage()
+    assert left_menu_page.is_opened(), "Alerts, Frame & Windows page is not opened"
     log(LogClass.INFO, "Alerts, Frame & Windows section is opened")
 
     log(LogClass.INFO, "Opening Alerts page from left menu")
-    alerts_frame_windows_page.open_alerts()
+    left_menu_page.open_alerts()
     alerts_page = AlertsPage()
     assert alerts_page.is_opened(), "Alerts form is not opened"
     log(LogClass.INFO, "Alerts form is opened")
