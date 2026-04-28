@@ -4,7 +4,6 @@ class InfoMessages:
     DRIVER_QUIT = "Browser driver was closed"
     OPEN_URL = "Opening URL: {url}"
     JS_CLICK = "Clicking element through JavaScript utility: element={element}"
-    CONFIRM_ALERT_TEXT = "Confirm alert result text: actual_result={actual_result}"
 
 
 class WarningMessages:
