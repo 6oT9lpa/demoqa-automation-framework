@@ -5,8 +5,10 @@ from framework.pages.base_page import BasePage
 
 
 class LinksPage(BasePage):
+    _HEADER_LOCATOR = (By.XPATH, "//*[@id='linkWrapper']//*[normalize-space()='Links']")
+
     header = ElementFactory.text(
-        (By.XPATH, "//*[@id='linkWrapper']//*[normalize-space()='Links']"),
+        _HEADER_LOCATOR,
         "Links page header",
     )
     simple_link = ElementFactory.button(
@@ -14,9 +16,8 @@ class LinksPage(BasePage):
         "Home button",
     )
 
-    @property
-    def unique_element(self):
-        return self.header
+    def __init__(self) -> None:
+        super().__init__(self._HEADER_LOCATOR, "Links page")
 
     def open_home_page(self) -> None:
         self.simple_link.click_by_js()

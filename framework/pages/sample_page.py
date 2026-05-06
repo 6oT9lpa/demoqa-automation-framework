@@ -5,11 +5,12 @@ from framework.pages.base_page import BasePage
 
 
 class SamplePage(BasePage):
-    heading = ElementFactory.text((By.ID, "sampleHeading"), "Sample page heading")
+    _HEADING_LOCATOR = (By.ID, "sampleHeading")
 
-    @property
-    def unique_element(self):
-        return self.heading
+    heading = ElementFactory.text(_HEADING_LOCATOR, "Sample page heading")
+
+    def __init__(self) -> None:
+        super().__init__(self._HEADING_LOCATOR, "Sample page")
 
     def heading_text(self) -> str:
         return self.heading.text()

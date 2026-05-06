@@ -5,7 +5,9 @@ from framework.pages.base_page import BasePage
 
 
 class MainPage(BasePage):
-    logo_image = ElementFactory.image((By.CSS_SELECTOR, "header img"), "DemoQA logo image")
+    _LOGO_LOCATOR = (By.CSS_SELECTOR, "header img")
+
+    logo_image = ElementFactory.image(_LOGO_LOCATOR, "DemoQA logo image")
     alerts_frame_windows_card = ElementFactory.button(
         (
             By.XPATH,
@@ -21,16 +23,15 @@ class MainPage(BasePage):
         "Elements card",
     )
     widgets_card = ElementFactory.button(
-         (
+        (
             By.XPATH,
             "//a[@href='/widgets']",
         ),
         "Widgets card",
     )
 
-    @property
-    def unique_element(self):
-        return self.logo_image
+    def __init__(self) -> None:
+        super().__init__(self._LOGO_LOCATOR, "Main page")
 
     def open_alerts_frame_windows(self) -> None:
         self.alerts_frame_windows_card.click_by_js()
