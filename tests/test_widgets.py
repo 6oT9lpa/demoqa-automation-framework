@@ -7,14 +7,16 @@ from framework.pages.slider_page import SliderPage
 from framework.pages.main_page import MainPage
 
 
-def test_widgets(browser) -> None:
-    widgets_data = TestData().get("widgets")
+def test_widgets(browser, step) -> None:
+    widgets_data = TestData().widgets
     base_url = ConfigManager().config.base_url
 
+    step("1. Open main page")
     Browser().open(base_url)
     main_page = MainPage()
     assert main_page.is_opened(), "Main page is not opened"
 
+    step("2. Open Slider form")
     main_page.open_widgets()
     left_menu_page = LeftMenuPage()
     assert left_menu_page.is_opened(), "Widgets page is not opened"
@@ -32,13 +34,12 @@ def test_widgets(browser) -> None:
     actual_slider_value = slider_page.current_value()
     assert actual_slider_value == target_slider_value
 
+    step("3. Open Progress Bar form")
     left_menu_page.open_progress_bar()
     progress_bar_page = ProgressBarPage()
     assert progress_bar_page.is_opened(), "Progress Bar page is not opened"
 
-    target_progress_value = widgets_data["progress_bar_value"]
-    tolerance = widgets_data.get("progress_bar_tolerance", 2)
+    target_progress_value = widgets_data.progress_bar_value
 
-    actual_progress_value = progress_bar_page.stop_when_value_reaches(target_progress_value)
-    difference = abs(actual_progress_value - target_progress_value)
-    assert difference <= tolerance
+    progress_bar_page.stop_when_value_reaches(target_progress_value)
+    assert progress_bar_page.has_value(target_progress_value)

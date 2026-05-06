@@ -3,7 +3,6 @@ import time
 import pytest
 
 from framework.core.browser import Browser
-from framework.core.log_messages import InfoMessages
 from framework.core.logger import get_logger
 
 logger = get_logger("tests")
@@ -18,14 +17,25 @@ def pytest_runtest_makereport(item, call):
 @pytest.fixture(autouse=True)
 def test_logging(request):
     start_time = time.monotonic()
-    logger.info(InfoMessages.TEST_START.format(test=request.node.nodeid))
+    logger.info("Test started: %s", request.node.nodeid)
 
     yield
 
     duration = time.monotonic() - start_time
     report = getattr(request.node, "rep_call", None)
     status = report.outcome if report is not None else "unknown"
-    logger.info(InfoMessages.TEST_FINISH.format(test=request.node.nodeid, status=status, duration=duration))
+    logger.info("Test finished: %s, status=%s, duration=%.2fs", request.node.nodeid, status, duration)
+
+
+@pytest.fixture
+def step(request):
+    counter = {"value": 0}
+
+    def _step(text: str) -> None:
+        counter["value"] += 1
+        logger.info("Step %s: %s | test=%s", counter["value"], text, request.node.nodeid)
+
+    return _step
 
 
 @pytest.fixture
