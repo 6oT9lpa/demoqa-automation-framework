@@ -11,12 +11,12 @@ def test_widgets(browser, step) -> None:
     widgets_data = TestData().widgets
     base_url = ConfigManager().config.base_url
 
-    step("1. Open main page")
+    step("Open main page")
     Browser().open(base_url)
     main_page = MainPage()
     assert main_page.is_opened(), "Main page is not opened"
 
-    step("2. Open Slider form")
+    step("Open Slider form")
     main_page.open_widgets()
     left_menu_page = LeftMenuPage()
     assert left_menu_page.is_opened(), "Widgets page is not opened"
@@ -37,7 +37,7 @@ def test_widgets(browser, step) -> None:
     actual_slider_value = slider_page.current_value(should_log=False)
     assert actual_slider_value == target_slider_value
 
-    step("3. Open Progress Bar form")
+    step("Open Progress Bar form")
     left_menu_page.open_progress_bar()
     progress_bar_page = ProgressBarPage()
     assert progress_bar_page.is_opened(), "Progress Bar page is not opened"

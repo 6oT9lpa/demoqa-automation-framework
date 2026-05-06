@@ -16,12 +16,12 @@ def _table_users() -> tuple[UserData, ...]:
 def test_tables(browser, user: UserData, step) -> None:
     base_url = ConfigManager().config.base_url
 
-    step("1. Open main page")
+    step("Open main page")
     Browser().open(base_url)
     main_page = MainPage()
     assert main_page.is_opened(), "Main page is not opened"
 
-    step("2. Open Web Tables form")
+    step("Open Web Tables form")
     main_page.open_elements()
     left_menu_page = LeftMenuPage()
     assert left_menu_page.is_opened(), "Elements page is not opened"
@@ -32,7 +32,7 @@ def test_tables(browser, user: UserData, step) -> None:
 
     records_before_add = web_tables_page.records()
 
-    step("3. Add user through registration form")
+    step("Add user through registration form")
     registration_form = web_tables_page.open_registration_form()
     assert registration_form.is_opened(), "Registration Form is not opened"
 
@@ -46,16 +46,16 @@ def test_tables(browser, user: UserData, step) -> None:
 
     assert registration_form_closed, "Registration Form is not closed after submit"
 
-    step("4. Check user was added")
+    step("Check user was added")
     Waiter.until(lambda _driver: user in web_tables_page.records())
     records_after_add = web_tables_page.records()
     assert user in records_after_add, "User was not added to the table"
     assert len(records_after_add) == len(records_before_add) + 1
 
-    step("5. Delete user from table")
+    step("Delete user from table")
     web_tables_page.delete_user(user)
 
-    step("6. Check user was deleted")
+    step("Check user was deleted")
     Waiter.until(lambda _driver: user not in web_tables_page.records())
     records_after_delete = web_tables_page.records()
     assert len(records_after_delete) == len(records_after_add) - 1

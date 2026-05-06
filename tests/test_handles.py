@@ -11,12 +11,12 @@ def test_handles(browser, step) -> None:
     handles_data = TestData().handles
     base_url = ConfigManager().config.base_url
 
-    step("1. Open main page")
+    step("Open main page")
     Browser().open(base_url)
     main_page = MainPage()
     assert main_page.is_opened(), "Main page is not opened"
 
-    step("2. Open Browser Windows form")
+    step("Open Browser Windows form")
     main_page.open_alerts_frame_windows()
     left_menu_page = LeftMenuPage()
     assert left_menu_page.is_opened(), "Alerts, Frame & Windows page is not opened"
@@ -29,7 +29,7 @@ def test_handles(browser, step) -> None:
     old_handles = WindowActions.handles()
     browser_windows_page.open_new_tab()
 
-    step("3. Switch to new sample tab")
+    step("Switch to new sample tab")
     WindowActions.switch_to_new_window(old_handles)
 
     sample_page = SamplePage()
@@ -39,11 +39,11 @@ def test_handles(browser, step) -> None:
     expected_sample_text = handles_data.sample_page_text
     assert actual_sample_text == expected_sample_text
 
-    step("4. Close sample tab and return to Browser Windows")
+    step("Close sample tab and return to Browser Windows")
     WindowActions.close_current_and_switch_to(browser_windows_handle)
     assert browser_windows_page.is_opened(), "Browser Windows form is not opened after closing sample tab"
 
-    step("5. Open Links form")
+    step("Open Links form")
     left_menu_page.open_links()
     links_page = LinksPage()
     assert links_page.is_opened(), "Links form is not opened"
@@ -52,13 +52,13 @@ def test_handles(browser, step) -> None:
     old_handles = WindowActions.handles()
     links_page.open_home_link()
 
-    step("6. Switch to new home tab")
+    step("Switch to new home tab")
     WindowActions.switch_to_new_window(old_handles)
 
     main_page = MainPage()
     assert main_page.is_opened(), "Main page is not opened in new tab"
 
-    step("7. Switch back to Links form")
+    step("Switch back to Links form")
     WindowActions.switch_to(links_handle)
 
     assert links_page.is_opened(), "Links form is not opened after switching back"
