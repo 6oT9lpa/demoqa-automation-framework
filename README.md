@@ -162,26 +162,6 @@ pytest --collect-only -q
 | `tests/test_date_picker.py` | Текущая дата и выбор ближайшего будущего 29 февраля |
 | `tests/test_widgets.py` | Slider и Progress Bar |
 
-## Полезные команды
-
-Проверить состояние Git:
-
-```powershell
-git status --short
-```
-
-Посмотреть последние коммиты:
-
-```powershell
-git log --oneline -10
-```
-
-Очистить локальные временные файлы тестов:
-
-```powershell
-Remove-Item -Recurse -Force .pytest_cache, downloads, logs -ErrorAction SilentlyContinue
-```
-
 ## Troubleshooting
 
 Если браузер не запускается, проверьте:

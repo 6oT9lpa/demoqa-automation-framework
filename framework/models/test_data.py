@@ -85,7 +85,7 @@ class WidgetsData:
     @classmethod
     def from_dict(cls, data: dict) -> "WidgetsData":
         return cls(
-            progress_bar_value=int(data["progress_bar_value"])
+            progress_bar_value=int(data["progress_bar_value"]),
         )
 
 

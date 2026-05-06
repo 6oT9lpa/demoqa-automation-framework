@@ -9,7 +9,8 @@ from framework.pages.main_page import MainPage
 
 def test_widgets(browser, step) -> None:
     widgets_data = TestData().widgets
-    base_url = ConfigManager().config.base_url
+    config = ConfigManager().config
+    base_url = config.base_url
 
     step("Open main page")
     Browser().open(base_url)
@@ -44,5 +45,5 @@ def test_widgets(browser, step) -> None:
 
     target_progress_value = widgets_data.progress_bar_value
 
-    progress_bar_page.stop_when_value_reaches(target_progress_value)
+    progress_bar_page.stop_when_value_reaches(target_progress_value, timeout=config.explicit_wait)
     assert progress_bar_page.has_value(target_progress_value)

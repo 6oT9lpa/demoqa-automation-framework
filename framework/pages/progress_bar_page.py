@@ -9,7 +9,7 @@ logger = get_logger(__name__)
 
 
 class ProgressBarPage(BasePage):
-    VALUE_TOLERANCE = 2
+    _VALUE_TOLERANCE = 2
     _START_STOP_BUTTON_LOCATOR = (By.ID, "startStopButton")
 
     progress_bar = ElementFactory.text((By.CSS_SELECTOR, "#progressBar [role='progressbar']"), "Progress bar")
@@ -31,12 +31,12 @@ class ProgressBarPage(BasePage):
 
     def has_value(self, expected: int) -> bool:
         actual = self.value()
-        return (abs(actual - expected) <= self.VALUE_TOLERANCE)
+        return abs(actual - expected) <= self._VALUE_TOLERANCE
 
     def stop_when_value_reaches(
         self,
         target_value: int,
-        timeout: int = 10,
+        timeout: int,
     ) -> None:
         logger.info("Starting progress bar and stopping at target: target=%s, timeout=%s", target_value, timeout)
         self.start()
