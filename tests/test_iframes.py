@@ -1,4 +1,7 @@
-from framework.core import Browser, ConfigManager, TestDataManager as TestData
+from framework.core.browser import Browser
+from framework.core.settings import ConfigManager
+from framework.core.settings import TestDataManager as TestData
+
 from framework.pages.frames_page import FramesPage
 from framework.pages.left_menu_page import LeftMenuPage
 from framework.pages.nested_frames_page import NestedFramesPage

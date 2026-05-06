@@ -1,4 +1,6 @@
-from framework.core import Browser, ConfigManager
+from framework.core.browser import Browser
+from framework.core.settings import ConfigManager
+
 from framework.pages.left_menu_page import LeftMenuPage
 from framework.pages.main_page import MainPage
 from framework.pages.upload_download_page import UploadDownloadPage
