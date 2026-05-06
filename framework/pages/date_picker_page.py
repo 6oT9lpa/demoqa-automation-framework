@@ -7,7 +7,7 @@ from framework.elements import ElementFactory
 from framework.core.logger import get_logger
 from framework.pages.base_page import BasePage
 from framework.utils.date_utils import DateUtils
-from framework.utils.locator import LocatorUtils
+from framework.utils.locator_utils import LocatorUtils
 from framework.utils.waiter import Waiter
 
 logger = get_logger(__name__)

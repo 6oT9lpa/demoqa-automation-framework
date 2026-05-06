@@ -7,7 +7,7 @@ from framework.core.browser import Browser
 from framework.core.logger import get_logger
 from framework.elements import ElementFactory
 from framework.pages.base_page import BasePage
-from framework.utils.locator import LocatorUtils
+from framework.utils.locator_utils import LocatorUtils
 
 logger = get_logger(__name__)
 
