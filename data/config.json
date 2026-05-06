@@ -1,6 +1,6 @@
 {
   "base_url": "https://demoqa.com/",
-  "browser": "chrome",
+  "browser": "firefox",
   "incognito": true,
   "implicit_wait": 0,
   "explicit_wait": 10,
