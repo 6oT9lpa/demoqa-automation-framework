@@ -1,12 +1,9 @@
 __all__ = [
     "Browser",
     "ConfigManager",
-    "ErrorMessages",
-    "InfoMessages",
     "LoggerManager",
     "SingletonMeta",
     "TestDataManager",
-    "WarningMessages",
     "get_logger",
 ]
 
@@ -16,15 +13,6 @@ def __getattr__(name: str):
         from framework.core.browser import Browser
 
         return Browser
-
-    if name in {"ErrorMessages", "InfoMessages", "WarningMessages"}:
-        from framework.core.log_messages import ErrorMessages, InfoMessages, WarningMessages
-
-        return {
-            "ErrorMessages": ErrorMessages,
-            "InfoMessages": InfoMessages,
-            "WarningMessages": WarningMessages,
-        }[name]
 
     if name in {"LoggerManager", "get_logger"}:
         from framework.core.logger import LoggerManager, get_logger

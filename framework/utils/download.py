@@ -2,7 +2,6 @@ import shutil
 import time
 from pathlib import Path
 
-from framework.core.log_messages import InfoMessages
 from framework.core.logger import get_logger
 
 logger = get_logger(__name__)
@@ -22,7 +21,7 @@ class DownloadUtils:
     @staticmethod
     def prepare_directory() -> Path:
         download_dir = DownloadUtils.directory()
-        logger.info(InfoMessages.DOWNLOAD_DIRECTORY_PREPARE.format(path=download_dir))
+        logger.info("Preparing download directory: path='%s'", download_dir)
         if download_dir.exists():
             shutil.rmtree(download_dir)
         download_dir.mkdir(parents=True)
@@ -30,7 +29,7 @@ class DownloadUtils:
 
     @staticmethod
     def wait_for_file(file_path: Path, timeout: int = 10) -> Path:
-        logger.info(InfoMessages.DOWNLOAD_WAIT.format(path=file_path, timeout=timeout))
+        logger.info("Waiting for downloaded file: path='%s', timeout=%s", file_path, timeout)
         deadline = time.monotonic() + timeout
         temporary_file_paths = [
             Path(f"{file_path}{DownloadUtils.CHROME_TEMP_EXTENSION}"),
@@ -43,7 +42,7 @@ class DownloadUtils:
                 and file_path.stat().st_size > 0
                 and not any(path.exists() for path in temporary_file_paths)
             ):
-                logger.info(InfoMessages.DOWNLOAD_READY.format(path=file_path, size=file_path.stat().st_size))
+                logger.info("Downloaded file is ready: path='%s', size=%s", file_path, file_path.stat().st_size)
                 return file_path
             time.sleep(0.1)
 
