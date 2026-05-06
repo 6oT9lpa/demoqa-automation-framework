@@ -35,6 +35,24 @@ class WindowActions:
         return Waiter.until(_new_window_is_opened, timeout)
 
     @staticmethod
+    def wait_for_url(expected_url: str, timeout: int | None = None) -> str:
+        expected_normalized_url = expected_url.rstrip("/")
+
+        def _url_is_expected(driver: WebDriver) -> str | bool:
+            current_url = driver.current_url.rstrip("/")
+            return current_url if current_url == expected_normalized_url else False
+
+        return Waiter.until(_url_is_expected, timeout)
+
+    @staticmethod
+    def wait_for_url_contains(expected_url_part: str, timeout: int | None = None) -> str:
+        def _url_contains_expected_part(driver: WebDriver) -> str | bool:
+            current_url = driver.current_url
+            return current_url if expected_url_part in current_url else False
+
+        return Waiter.until(_url_contains_expected_part, timeout)
+
+    @staticmethod
     def close_current_and_switch_to(handle: str) -> None:
         WindowActions.driver().close()
         WindowActions.switch_to(handle)
