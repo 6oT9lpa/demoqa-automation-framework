@@ -1,5 +1,6 @@
 __all__ = [
     "JsonDataLoader",
+    "DownloadUtils",
     "JsActions",
     "Locator",
     "TextUtils",
@@ -14,6 +15,11 @@ def __getattr__(name: str):
         from framework.utils.json_data_loader import JsonDataLoader
 
         return JsonDataLoader
+
+    if name == "DownloadUtils":
+        from framework.utils.download_utils import DownloadUtils
+
+        return DownloadUtils
 
     if name == "JsActions":
         from framework.utils.js_actions import JsActions
