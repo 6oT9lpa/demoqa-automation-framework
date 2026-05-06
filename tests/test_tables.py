@@ -5,6 +5,7 @@ from framework.models import UserData
 from framework.pages.left_menu_page import LeftMenuPage
 from framework.pages.main_page import MainPage
 from framework.pages.web_tables_page import WebTablesPage
+from framework.utils.waiter import Waiter
 
 
 def _table_users() -> tuple[UserData, ...]:
@@ -29,7 +30,7 @@ def test_tables(browser, user: UserData, step) -> None:
     web_tables_page = WebTablesPage()
     assert web_tables_page.is_opened(), "Web Tables page is not opened"
 
-    records_count_before_add = web_tables_page.records_count()
+    records_before_add = web_tables_page.records()
 
     step("3. Add user through registration form")
     registration_form = web_tables_page.open_registration_form()
@@ -45,19 +46,17 @@ def test_tables(browser, user: UserData, step) -> None:
 
     assert registration_form_closed, "Registration Form is not closed after submit"
 
-    step("3. Check user was added")
-    user_present_after_add = web_tables_page.is_user_present(user)
-    assert user_present_after_add, "User was not added to the table"
+    step("4. Check user was added")
+    Waiter.until(lambda _driver: user in web_tables_page.records())
+    records_after_add = web_tables_page.records()
+    assert user in records_after_add, "User was not added to the table"
+    assert len(records_after_add) == len(records_before_add) + 1
 
-    records_count_after_add = web_tables_page.records_count()
-    assert records_count_after_add == records_count_before_add + 1
-
-    step("4. Delete user from table")
+    step("5. Delete user from table")
     web_tables_page.delete_user(user)
 
-    step("5. Check user was deleted")
-    records_count_after_delete = web_tables_page.records_count()
-    assert records_count_after_delete == records_count_after_add - 1
-
-    user_present_after_delete = web_tables_page.is_user_present(user)
-    assert not user_present_after_delete, "User was not deleted from the table"
+    step("6. Check user was deleted")
+    Waiter.until(lambda _driver: user not in web_tables_page.records())
+    records_after_delete = web_tables_page.records()
+    assert len(records_after_delete) == len(records_after_add) - 1
+    assert user not in records_after_delete, "User was not deleted from the table"
