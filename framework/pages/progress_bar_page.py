@@ -26,21 +26,18 @@ class ProgressBarPage(BasePage):
 
     def value(self) -> int:
         value = self._current_value()
-
         logger.info("Progress bar value received: value=%s", value)
-
         return value
 
     def has_value(self, expected: int) -> bool:
         actual = self.value()
-
         return (abs(actual - expected) <= self.VALUE_TOLERANCE)
 
     def stop_when_value_reaches(
         self,
         target_value: int,
         timeout: int = 10,
-    ) -> int:
+    ) -> None:
         logger.info("Starting progress bar and stopping at target: target=%s, timeout=%s", target_value, timeout)
         self.start()
 
@@ -51,8 +48,6 @@ class ProgressBarPage(BasePage):
             )
         finally:
             self.stop()
-
-        return self.value()
 
     def _current_value(self) -> int:
         return int(self.progress_bar.get_present_attribute("aria-valuenow", should_log=False))
