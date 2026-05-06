@@ -2,8 +2,12 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
 from framework.elements import ElementFactory
+from framework.core.log_messages import InfoMessages
+from framework.core.logger import get_logger
 from framework.pages.base_page import BasePage
 from framework.utils.waiter import Waiter
+
+logger = get_logger(__name__)
 
 
 class AlertsPage(BasePage):
@@ -35,12 +39,19 @@ class AlertsPage(BasePage):
         self.prompt_alert_button.click()
 
     def alert_text(self, timeout=None) -> str:
-        return Waiter.until(EC.alert_is_present(), timeout=timeout).text
+        logger.info(InfoMessages.ALERT_WAIT.format(timeout=timeout))
+        text = Waiter.until(EC.alert_is_present(), timeout=timeout).text
+        logger.info(InfoMessages.ALERT_TEXT.format(text=text))
+        return text
 
     def accept_alert(self) -> None:
+        logger.info(InfoMessages.ALERT_ACCEPT)
         Waiter.until(EC.alert_is_present()).accept()
+        logger.info(InfoMessages.ALERT_ACCEPTED)
 
     def type_prompt_text_and_accept(self, text: str) -> None:
+        logger.info(InfoMessages.ALERT_TYPE_AND_ACCEPT.format(text=text))
         alert = Waiter.until(EC.alert_is_present())
         alert.send_keys(text)
         alert.accept()
+        logger.info(InfoMessages.ALERT_ACCEPTED)

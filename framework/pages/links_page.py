@@ -2,7 +2,6 @@ from selenium.webdriver.common.by import By
 
 from framework.elements import ElementFactory
 from framework.pages.base_page import BasePage
-from framework.utils.js_actions import JsActions
 
 
 class LinksPage(BasePage):
@@ -20,9 +19,7 @@ class LinksPage(BasePage):
         return self.header
 
     def open_home_page(self) -> None:
-        element = self.simple_link.find_element()
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-        JsActions.click(element)
+        self.simple_link.click_by_js()
 
     def open_home_link(self) -> None:
         self.open_home_page()

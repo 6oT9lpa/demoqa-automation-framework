@@ -1,7 +1,11 @@
 from selenium.webdriver.remote.webdriver import WebDriver
 
 from framework.core.browser import Browser
+from framework.core.log_messages import InfoMessages
+from framework.core.logger import get_logger
 from framework.utils.waiter import Waiter
+
+logger = get_logger(__name__)
 
 
 class WindowActions:
@@ -11,19 +15,26 @@ class WindowActions:
 
     @staticmethod
     def current_handle() -> str:
-        return WindowActions.driver().current_window_handle
+        handle = WindowActions.driver().current_window_handle
+        logger.info(InfoMessages.WINDOW_CURRENT_HANDLE.format(handle=handle))
+        return handle
 
     @staticmethod
     def handles() -> list[str]:
-        return WindowActions.driver().window_handles
+        handles = WindowActions.driver().window_handles
+        logger.info(InfoMessages.WINDOW_HANDLES.format(count=len(handles), handles=handles))
+        return handles
 
     @staticmethod
     def switch_to(handle: str) -> None:
+        logger.info(InfoMessages.WINDOW_SWITCH.format(handle=handle))
         WindowActions.driver().switch_to.window(handle)
+        logger.info(InfoMessages.WINDOW_SWITCHED.format(handle=handle, url=WindowActions.driver().current_url))
 
     @staticmethod
     def switch_to_new_window(old_handles: list[str], timeout: int | None = None) -> str:
         old_handles_set = set(old_handles)
+        logger.info(InfoMessages.WINDOW_WAIT_NEW.format(old_handles=old_handles, timeout=timeout))
 
         def _new_window_is_opened(driver: WebDriver) -> str | bool:
             for handle in driver.window_handles:
@@ -32,27 +43,12 @@ class WindowActions:
                     return handle
             return False
 
-        return Waiter.until(_new_window_is_opened, timeout)
-
-    @staticmethod
-    def wait_for_url(expected_url: str, timeout: int | None = None) -> str:
-        expected_normalized_url = expected_url.rstrip("/")
-
-        def _url_is_expected(driver: WebDriver) -> str | bool:
-            current_url = driver.current_url.rstrip("/")
-            return current_url if current_url == expected_normalized_url else False
-
-        return Waiter.until(_url_is_expected, timeout)
-
-    @staticmethod
-    def wait_for_url_contains(expected_url_part: str, timeout: int | None = None) -> str:
-        def _url_contains_expected_part(driver: WebDriver) -> str | bool:
-            current_url = driver.current_url
-            return current_url if expected_url_part in current_url else False
-
-        return Waiter.until(_url_contains_expected_part, timeout)
+        handle = Waiter.until(_new_window_is_opened, timeout)
+        logger.info(InfoMessages.WINDOW_NEW_OPENED.format(handle=handle, handles=WindowActions.driver().window_handles))
+        return handle
 
     @staticmethod
     def close_current_and_switch_to(handle: str) -> None:
+        logger.info(InfoMessages.WINDOW_CLOSE_CURRENT.format(handle=handle))
         WindowActions.driver().close()
         WindowActions.switch_to(handle)

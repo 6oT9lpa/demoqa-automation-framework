@@ -4,7 +4,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 from framework.core.browser_factories.driver import DriverFactory
 from framework.models.config import Config
-from framework.utils.download_utils import DownloadUtils
+from framework.utils.download import DownloadUtils
 
 
 class EdgeDriverFactory(DriverFactory):

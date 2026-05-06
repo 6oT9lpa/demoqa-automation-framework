@@ -17,7 +17,7 @@ def __getattr__(name: str):
         return JsonDataLoader
 
     if name == "DownloadUtils":
-        from framework.utils.download_utils import DownloadUtils
+        from framework.utils.download import DownloadUtils
 
         return DownloadUtils
 
@@ -47,7 +47,7 @@ def __getattr__(name: str):
         return WindowActions
 
     if name == "xpath_literal":
-        from framework.utils.locator_utils import xpath_literal
+        from framework.utils.locator import xpath_literal
 
         return xpath_literal
 

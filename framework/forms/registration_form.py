@@ -1,7 +1,11 @@
 from selenium.webdriver.common.by import By
 
 from framework.elements import ElementFactory
+from framework.core.log_messages import InfoMessages
+from framework.core.logger import get_logger
 from framework.forms.base_form import BaseForm
+
+logger = get_logger(__name__)
 
 
 class RegistrationForm(BaseForm):
@@ -20,6 +24,7 @@ class RegistrationForm(BaseForm):
         return self.title
 
     def fill(self, user: dict[str, str]) -> None:
+        logger.info(InfoMessages.FORM_FILL.format(form_name=self.__class__.__name__, data=user.get("email", user)))
         self.first_name_input.clear_and_type(user["first_name"])
         self.last_name_input.clear_and_type(user["last_name"])
         self.email_input.clear_and_type(user["email"])

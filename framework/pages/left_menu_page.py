@@ -3,8 +3,11 @@ from selenium.webdriver.common.by import By
 
 from framework.elements import ElementFactory
 from framework.pages.base_page import BasePage
-from framework.utils.js_actions import JsActions
-from framework.utils.locator_utils import xpath_literal
+from framework.core.log_messages import InfoMessages
+from framework.core.logger import get_logger
+from framework.utils.locator import xpath_literal
+
+logger = get_logger(__name__)
 
 
 class LeftMenuPage(BasePage):
@@ -52,23 +55,21 @@ class LeftMenuPage(BasePage):
         self.open_menu_item("/progress-bar", "Progress Bar", self.WIDGETS_GROUP)
 
     def open_menu_item(self, href: str, name: str | None = None, group_name: str | None = None) -> None:
+        logger.info(InfoMessages.MENU_OPEN_ITEM.format(group=group_name, item=name, href=href))
         locator = self._menu_item_locator(href)
         if group_name and not self._is_element_displayed(locator):
             self._expand_group(group_name)
 
-        element = ElementFactory.button(locator, name or f"Menu item {href}").find_element()
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-        JsActions.click(element)
+        ElementFactory.button(locator, name or f"Menu item {href}").click_by_js()
 
     def _expand_group(self, group_name: str) -> None:
+        logger.info(InfoMessages.MENU_EXPAND_GROUP.format(group=group_name))
         locator = (
             By.XPATH,
             "//div[contains(@class, 'header-wrapper')]"
             f"[.//div[contains(@class, 'header-text') and normalize-space()={xpath_literal(group_name)}]]",
         )
-        element = ElementFactory.button(locator, f"{group_name} menu group header").find_element()
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-        JsActions.click(element)
+        ElementFactory.button(locator, f"{group_name} menu group header").click_by_js()
 
     @staticmethod
     def _menu_item_locator(href: str) -> tuple[str, str]:
