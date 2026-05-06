@@ -103,16 +103,17 @@ class BaseElement(ABC):
         )
         return text
 
-    def get_attribute(self, attribute_name: str) -> str | None:
-        value = self._find_element().get_attribute(attribute_name)
-        logger.info(
-            "[%s] Element attribute received: name='%s', locator=%s, attribute='%s', value='%s'",
-            self.element_type,
-            self.name,
-            self._locator,
-            attribute_name,
-            value,
-        )
+    def get_attribute(self, attribute_name: str, should_log: bool = True) -> str | None:
+        value = self._find_element(should_log=should_log).get_attribute(attribute_name)
+        if should_log:
+            logger.info(
+                "[%s] Element attribute received: name='%s', locator=%s, attribute='%s', value='%s'",
+                self.element_type,
+                self.name,
+                self._locator,
+                attribute_name,
+                value,
+            )
         return value
 
     def get_present_attribute(self, attribute_name: str, should_log: bool = True) -> str | None:
@@ -139,27 +140,28 @@ class BaseElement(ABC):
         )
         return displayed
 
-    def click_at_center(self) -> None:
-        element = self._find_element()
+    def click_at_center(self, should_log: bool = True) -> None:
+        element = self._find_element(should_log=should_log)
 
         ActionChains(Browser().get_driver()) \
             .move_to_element(element) \
             .click() \
             .perform()
 
-        logger.info("[%s] Element clicked at center: name='%s', locator=%s", self.element_type, self.name, self._locator)
+        if should_log:
+            logger.info("[%s] Element clicked at center: name='%s', locator=%s", self.element_type, self.name, self._locator)
 
-    def send_keys(self, *keys: str) -> None:
-        self._find_element().send_keys(*keys)
+    def send_keys(self, *keys: str, should_log: bool = True) -> None:
+        self._find_element(should_log=should_log).send_keys(*keys)
 
-    def send_keys_when_present(self, *keys: str) -> None:
-        self._find_present_element().send_keys(*keys)
+    def send_keys_when_present(self, *keys: str, should_log: bool = True) -> None:
+        self._find_present_element(should_log=should_log).send_keys(*keys)
 
-    def width(self) -> int:
-        return self._find_element().size["width"]
+    def width(self, should_log: bool = True) -> int:
+        return self._find_element(should_log=should_log).size["width"]
 
-    def drag_by_offset_from_center(self, current_x: int, target_x: int) -> None:
-        element = self._find_element()
+    def drag_by_offset_from_center(self, current_x: int, target_x: int, should_log: bool = True) -> None:
+        element = self._find_element(should_log=should_log)
         ActionChains(Browser().get_driver()).move_to_element_with_offset(element, current_x, 0).click_and_hold().move_by_offset(
             target_x - current_x,
             0,
