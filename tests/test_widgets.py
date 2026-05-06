@@ -25,13 +25,16 @@ def test_widgets(browser, step) -> None:
     slider_page = SliderPage()
     assert slider_page.is_opened(), "Slider page is not opened"
 
-    target_slider_value = random.randint(slider_page.min_value(), slider_page.max_value())
-    if target_slider_value == slider_page.current_value():
-        target_slider_value = slider_page.max_value() if target_slider_value == slider_page.min_value() else target_slider_value - 1
+    min_slider_value = slider_page.min_value()
+    max_slider_value = slider_page.max_value()
+    current_slider_value = slider_page.current_value()
+    target_slider_value = random.randint(min_slider_value, max_slider_value)
+    if target_slider_value == current_slider_value:
+        target_slider_value = max_slider_value if target_slider_value == min_slider_value else target_slider_value - 1
 
     slider_page.move_slider_to_value(target_slider_value)
 
-    actual_slider_value = slider_page.current_value()
+    actual_slider_value = slider_page.current_value(should_log=False)
     assert actual_slider_value == target_slider_value
 
     step("3. Open Progress Bar form")
