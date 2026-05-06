@@ -33,17 +33,18 @@ def test_handles(browser) -> None:
 
     browser_windows_handle = WindowActions.current_handle()
     old_handles = WindowActions.handles()
-    log(LogClass.INFO,f"Opening new tab: current_handle='{browser_windows_handle}', handles_before={len(old_handles)}")
+    log(LogClass.INFO, f"Opening new tab: current_handle='{browser_windows_handle}', handles_before={len(old_handles)}")
     browser_windows_page.open_new_tab()
 
+    expected_sample_path = handles_data["sample_url_path"]
     new_tab_handle = WindowActions.switch_to_new_window(old_handles)
+    WindowActions.wait_for_url_contains(expected_sample_path)
     log(LogClass.INFO, f"Switched to new tab: handle='{new_tab_handle}', url='{browser.current_url}'")
 
     sample_page = SamplePage()
     assert sample_page.is_opened(), "Sample page is not opened in new tab"
 
     actual_sample_url = browser.current_url
-    expected_sample_path = handles_data["sample_url_path"]
     log(LogClass.INFO, f"Sample page URL: actual='{actual_sample_url}', expected_path='{expected_sample_path}'")
     assert actual_sample_url.endswith(expected_sample_path)
 
@@ -73,6 +74,7 @@ def test_handles(browser) -> None:
     links_page.open_home_link()
 
     home_tab_handle = WindowActions.switch_to_new_window(old_handles)
+    WindowActions.wait_for_url(base_url)
     log(LogClass.INFO, f"Switched to Home tab: handle='{home_tab_handle}', url='{browser.current_url}'")
 
     main_page = MainPage()
