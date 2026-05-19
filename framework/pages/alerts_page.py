@@ -31,15 +31,6 @@ class AlertsPage(BasePage):
     def open_prompt_alert(self) -> None:
         self.prompt_alert_button.click()
 
-    def alert_text(self, timeout=None) -> str:
-        return AlertUtils.text(timeout)
-
-    def accept_alert(self) -> None:
-        AlertUtils.accept()
-
-    def type_prompt_text_and_accept(self, text: str) -> None:
-        AlertUtils.type_text_and_accept(text)
-
     def confirm_result_text(self) -> str:
         return self.confirm_result.text()
 
