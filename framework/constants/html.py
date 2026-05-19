@@ -6,3 +6,5 @@ class HtmlAttribute:
 class HtmlTag:
     BODY = "body"
     IFRAME = "iframe"
+    FRAME = "frame"
+    VALUE = "value"
