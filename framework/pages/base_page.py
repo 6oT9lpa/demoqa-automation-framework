@@ -1,3 +1,5 @@
+from abc import ABC, abstractmethod
+
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -9,7 +11,8 @@ from framework.utils.waiter import Locator
 logger = get_logger(__name__)
 
 
-class BasePage:
+class BasePage(ABC):
+    @abstractmethod
     def __init__(self, unique_element_locator: Locator, name: str) -> None:
         self._name = name
         self._unique_element = ElementFactory.text(unique_element_locator, f"{name} unique element")
