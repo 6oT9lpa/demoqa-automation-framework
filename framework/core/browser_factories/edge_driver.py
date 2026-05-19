@@ -3,33 +3,21 @@ from selenium.webdriver import EdgeOptions
 from selenium.webdriver.remote.webdriver import WebDriver
 
 from framework.core.browser_factories.driver import DriverFactory
+from framework.models.browser_config import BrowserConfig
 from framework.models.config import Config
-from framework.utils.download import DownloadUtils
 
 
 class EdgeDriverFactory(DriverFactory):
     INCOGNITO_ARGUMENT = "--inprivate"
 
-    def create(self, config: Config) -> WebDriver:
+    def create(self, config: Config, browser_config: BrowserConfig) -> WebDriver:
         options = EdgeOptions()
-        options.add_experimental_option(
-            "prefs",
-            {
-                "download.default_directory": str(DownloadUtils.directory()),
-                "download.prompt_for_download": False,
-                "download.directory_upgrade": True,
-                "safebrowsing.enabled": True,
-            },
-        )
-        if config.incognito:
+        for name, value in browser_config.chromium.experimental_options.items():
+            options.add_experimental_option(name, self._resolve_config_value(value))
+        if browser_config.incognito:
             options.add_argument(self.INCOGNITO_ARGUMENT)
-        self._add_browser_arguments(options, config)
+        self._add_browser_arguments(options, browser_config)
         driver = webdriver.Edge(options=options)
-        driver.execute_cdp_cmd(
-            "Page.setDownloadBehavior",
-            {
-                "behavior": "allow",
-                "downloadPath": str(DownloadUtils.directory()),
-            },
-        )
+        for command in browser_config.chromium.cdp_commands:
+            driver.execute_cdp_cmd(command.name, self._resolve_config_value(command.params))
         return driver
