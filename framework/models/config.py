@@ -44,10 +44,8 @@ class LoggingConfig(BaseModel):
 class Config(BaseModel):
     base_url: str
     browser: str
-    incognito: bool
     implicit_wait: int = Field(ge=0)
     explicit_wait: int = Field(ge=0)
-    browser_arguments: tuple[str, ...] = ()
     logging: LoggingConfig = LoggingConfig()
 
     @field_validator("browser")

@@ -9,6 +9,7 @@ from framework.pages.base_page import BasePage
 from framework.utils.date_utils import DateUtils
 from framework.utils.locator_utils import LocatorUtils
 from framework.utils.waiter import Waiter
+from framework.constants.html import HtmlTag
 
 logger = get_logger(__name__)
 
@@ -25,10 +26,10 @@ class DatePickerPage(BasePage):
         super().__init__(self._SELECT_DATE_INPUT_LOCATOR, "Date picker page")
 
     def select_date_value(self) -> str:
-        return self.select_date_input.get_attribute("value")
+        return self.select_date_input.get_attribute(HtmlTag.VALUE)
 
     def date_and_time_value(self) -> str:
-        return self.date_and_time_input.get_attribute("value")
+        return self.date_and_time_input.get_attribute(HtmlTag.VALUE)
 
     def parsed_date_and_time_value(self) -> datetime:
         return DateUtils.parse_date_and_time_picker_value(self.date_and_time_value())

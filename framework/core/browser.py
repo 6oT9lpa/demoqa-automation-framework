@@ -14,15 +14,17 @@ class Browser(metaclass=SingletonMeta):
 
     def get_driver(self) -> WebDriver:
         if self._driver is None:
-            config = ConfigManager().config
+            config_manager = ConfigManager()
+            config = config_manager.config
+            browser_config = config_manager.browser_config
 
             logger.info(
                 "Creating browser driver: browser=%s, incognito=%s",
                 config.browser,
-                config.incognito,
+                browser_config.incognito,
             )
 
-            self._driver = BrowserFactory.create_driver(config)
+            self._driver = BrowserFactory.create_driver(config, browser_config)
             self._driver.implicitly_wait(config.implicit_wait)
             self._driver.maximize_window()
 
